@@ -1,0 +1,59 @@
+[
+  {"id":"PO-101","kind":"order","supplier":"Northpoint Fixtures","currency":"USD","lines":[
+    {"id":"1","item":"walnut shelving brackets","qty":"12","unit_price":"18.50"},
+    {"id":"2","item":"brass fitting kits","qty":"4","unit_price":"9.25"}]},
+  {"id":"GR-101A","kind":"receipt","po":"PO-101","lines":[
+    {"id":"1","po_line":"1","qty":"7"},{"id":"2","po_line":"2","qty":"4"}]},
+  {"id":"GR-101B","kind":"receipt","po":"PO-101","lines":[{"id":"1","po_line":"1","qty":"5"}]},
+  {"id":"INV-101","kind":"invoice","po":"PO-101","reference":"NP-6492","currency":"USD","lines":[
+    {"id":"1","po_line":"1","qty":"12","unit_price":"18.50"},{"id":"2","po_line":"2","qty":"4","unit_price":"9.25"}]},
+
+  {"id":"PO-204","kind":"order","supplier":"Marrow Weaves","currency":"USD","lines":[
+    {"id":"1","item":"acoustic felt rolls","qty":"10","unit_price":"120.00"}]},
+  {"id":"GR-204A","kind":"receipt","po":"PO-204","lines":[{"id":"1","po_line":"1","qty":"6"}]},
+  {"id":"INV-204","kind":"invoice","po":"PO-204","reference":"MW-207","currency":"USD","lines":[
+    {"id":"1","po_line":"1","qty":"10","unit_price":"120.00"}]},
+  {"id":"INV-204-COPY","kind":"invoice","po":"PO-204","reference":"MW-207","currency":"USD","lines":[
+    {"id":"1","po_line":"1","qty":"10","unit_price":"120.00"}]},
+  {"id":"CN-204A","kind":"credit","po":"PO-204","invoice":"INV-204","currency":"USD","lines":[
+    {"id":"1","po_line":"1","invoice_line":"1","qty":"2","unit_price":"120.00"}]},
+
+  {"id":"PO-305","kind":"order","supplier":"Sable Storage","currency":"USD","lines":[
+    {"id":"1","item":"recycled storage crates","qty":"8","unit_price":"14.20"}]},
+  {"id":"INV-305","kind":"invoice","po":"PO-305","reference":"SS-558","currency":"USD","lines":[
+    {"id":"1","po_line":"1","qty":"8","unit_price":"14.20"}]},
+
+  {"id":"PO-406","kind":"order","supplier":"Verdant Studio","currency":"USD","lines":[
+    {"id":"1","item":"ceramic wall tiles","qty":"50","unit_price":"8.00"}]},
+  {"id":"GR-406","kind":"receipt","po":"PO-406","lines":[{"id":"1","po_line":"1","qty":"45"}]},
+  {"id":"INV-406","kind":"invoice","po":"PO-406","reference":"VS-139","currency":"USD","lines":[
+    {"id":"1","po_line":"1","qty":"50","unit_price":"8.00"}]},
+  {"id":"CN-406","kind":"credit","po":"PO-406","invoice":"INV-406","currency":"USD","lines":[
+    {"id":"1","po_line":"1","invoice_line":"1","qty":"5","unit_price":"8.00"}]},
+
+  {"id":"PO-507","kind":"order","supplier":"Aperture Lighting","currency":"USD","lines":[
+    {"id":"1","item":"opal pendant lights","qty":"5","unit_price":"49.90"}]},
+  {"id":"GR-507","kind":"receipt","po":"PO-507","lines":[{"id":"1","po_line":"1","qty":"5"}]},
+  {"id":"INV-507","kind":"invoice","po":"PO-507","reference":"AL-82","currency":"USD","lines":[
+    {"id":"1","po_line":"1","qty":"5","unit_price":"54.40"}]},
+
+  {"id":"PO-608","kind":"order","supplier":"Loop Materials","currency":"USD","lines":[
+    {"id":"1","item":"cork gasket sheets","qty":"10","unit_price":"6.20"}]},
+  {"id":"GR-608","kind":"receipt","po":"PO-608","lines":[{"id":"1","po_line":"1","qty":"4"}]},
+  {"id":"INV-608A","kind":"invoice","po":"PO-608","reference":"LM-711","currency":"USD","lines":[
+    {"id":"1","po_line":"1","qty":"4","unit_price":"6.20"}]},
+  {"id":"INV-608B","kind":"invoice","po":"PO-608","reference":"LM-711","currency":"USD","lines":[
+    {"id":"1","po_line":"1","qty":"6","unit_price":"6.20"}]},
+
+  {"id":"PO-709","kind":"order","supplier":"Northpoint Fixtures","currency":"USD","lines":[
+    {"id":"1","item":"painted shelving rails","qty":"9","unit_price":"10.05"}]},
+  {"id":"GR-709","kind":"receipt","po":"PO-709","lines":[{"id":"1","po_line":"1","qty":"9"}]},
+  {"id":"INV-709","kind":"invoice","po":"PO-709","reference":"NP-6612","currency":"USD","lines":[
+    {"id":"1","po_line":"1","qty":"9","unit_price":"10.05"}]},
+  {"id":"CN-709","kind":"credit","po":"PO-709","invoice":"INV-101","currency":"USD","lines":[
+    {"id":"1","po_line":"1","invoice_line":"1","qty":"2","unit_price":"10.05"}]},
+
+  {"id":"PO-810","kind":"order","supplier":"Dune Forms","currency":"USD","lines":[
+    {"id":"1","item":"frosted studio partitions","qty":"3","unit_price":"254.15"}]},
+  {"id":"GR-810","kind":"receipt","po":"PO-810","lines":[{"id":"1","po_line":"1","qty":"3"}]}
+]

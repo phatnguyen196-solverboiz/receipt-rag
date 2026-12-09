@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reconcile a synthetic procurement ledger with line-level evidence.">
+  <title>Receipt RAG | Reconciliation workbench</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="page masthead-inner">
+      <a class="brand" href="/" aria-label="Receipt RAG home"><span class="logo" aria-hidden="true">▤</span> Receipt RAG</a>
+      <span class="dataset">Synthetic procurement ledger</span>
+    </div>
+  </header>
+  <main class="page">
+    <header class="intro">
+      <h1>Follow the invoice trail.</h1>
+      <p>Compare what was ordered, delivered, billed, and credited. Open any source line to see how it affected the totals.</p>
+    </header>
+    <section class="workbench" aria-label="Reconciliation workbench">
+      <aside class="scenarios" aria-labelledby="scenarios-label">
+        <h2 id="scenarios-label">Sample cases</h2>
+        <div id="scenarios"></div>
+      </aside>
+      <div class="desk">
+        <form id="question-form" class="question-form">
+          <label for="question">Ask about an order</label>
+          <div class="input-row">
+            <input id="question" name="question" value="Reconcile PO-204." maxlength="450" required autocomplete="off">
+            <button class="primary" type="submit">Reconcile <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+        <div id="status" role="status" aria-live="polite"></div>
+        <section id="result" aria-label="Reconciliation result"></section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
