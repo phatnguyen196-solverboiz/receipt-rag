@@ -99,10 +99,17 @@ def ask(ledger, question, model=None):
     if not isinstance(question, str) or not 1 <= len(question.strip()) <= 450:
         raise ValueError("Enter a question of 1 to 450 characters.")
     order, route, candidates = ledger.resolve_order(question)
+    line_ids = None
+    if order:
+        selected, unknown = ledger.resolve_order_lines(question)
+        if unknown:
+            order, route = None, "Unknown document line reference: " + ", ".join(unknown)
+        elif selected:
+            line_ids, route = selected, "Exact document line reference"
     if order is None:
         return {"order_id": None, "status": "abstained", "answer": [route], "route": route, "candidates": candidates}
     intent, router = classify(question, model)
-    audit = ledger.audit(order)
+    audit = ledger.audit(order, line_ids=line_ids)
     return {**audit, "intent": intent, "router": router, "route": route, "candidates": candidates,
             "answer": [line_answer(line, intent, audit["currency"]) for line in audit["lines"]],
             "observations": [FLAGS[flag] for flag in audit["flags"]]}

@@ -9,6 +9,7 @@ from pathlib import Path
 
 DATA = Path(__file__).parent / "data"
 DOCUMENT_ID = re.compile(r"\b(?:PO|GR|INV|CN)-[A-Z0-9]+(?:-[A-Z0-9]+)*\b", re.I)
+LINE_REFERENCE = re.compile(rf"({DOCUMENT_ID.pattern})#([A-Z0-9_-]*)", re.I)
 STOP = set("a an are as at audit can check did do does for from has how i in is it of on or please reconcile show that the to was were what which why with would".split())
 KINDS = {"order": "Purchase order", "receipt": "Goods receipt", "invoice": "Invoice", "credit": "Credit note"}
 ZERO = Decimal(0)
@@ -173,10 +174,28 @@ class Ledger:
             return None, "Several orders match. Add an order ID or a more specific item name.", near
         return key, "Lexical order lookup", [candidate for candidate, _ in ranked[:3]]
 
-    def audit(self, order_id):
+    def resolve_order_lines(self, question):
+        order_lines, unknown = set(), set()
+        for match in LINE_REFERENCE.finditer(question):
+            reference, line_id = match.groups()
+            doc = self.documents.get(reference.upper())
+            line = next((line for line in doc.lines if line.id == line_id), None) if doc else None
+            if line is None:
+                unknown.add(f"{reference.upper()}#{line_id}")
+            else:
+                order_lines.add(line.order_line)
+        return frozenset(order_lines), sorted(unknown)
+
+    def audit(self, order_id, *, line_ids=None):
         order = self.documents[order_id]
         if order.kind != "order":
             raise ValueError(f"Expected a purchase order, received {order_id}")
+        targets = order.lines
+        if line_ids is not None:
+            line_ids = set(line_ids)
+            targets = tuple(line for line in order.lines if line.id in line_ids)
+            if not targets or len(targets) != len(line_ids):
+                raise ValueError(f"Expected line IDs belonging to {order_id}")
 
         by_reference = defaultdict(list)
         children = self.children[order_id]
@@ -194,7 +213,7 @@ class Ledger:
 
         with localcontext() as context:
             context.prec = 60
-            result_lines = [self._audit_line(order, line, children, canonical, conflicts) for line in order.lines]
+            result_lines = [self._audit_line(order, line, children, canonical, conflicts) for line in targets]
         flags = sorted({flag for line in result_lines for flag in line["flags"]})
         if any(line["status"] == "review" for line in result_lines):
             status = "review"

@@ -13,6 +13,7 @@ Requires Python 3.10 or later. Run from the repository root. The default mode us
 ```text
 python -m receipt_rag demo
 python -m receipt_rag ask "How did the ceramic wall tiles credit affect the bill?" --json
+python -m receipt_rag ask "Reconcile INV-101#2" --json
 python -m receipt_rag serve
 ```
 
@@ -27,7 +28,7 @@ Question  -> exact document ID or lexical order retrieval
           -> structured report and intent-specific answer
 ```
 
-- **Retrieve the order.** Exact IDs identify the order through document references. Otherwise, weighted lexical matching searches supplier and item text. Ambiguous or unrecognized questions can return an explicit abstention.
+- **Retrieve the order.** Exact IDs identify the order through document references. Otherwise, weighted lexical matching searches supplier and item text. Cite a specific line with `DOC-ID#line` to restrict the report and evidence trail to its linked order line. Multiple references within one order select the union of their linked lines. The engine abstains when a cited line ID is unknown.
 - **Resolve the trail.** The engine follows explicit order-line links, checks invoice copies by their supplier reference and normalized contents, and validates every credit against the original invoice line. Each cited record has an `Included`, `Ignored`, or `Held` disposition.
 - **Reconcile the quantity and price.** Net billed quantity is the eligible invoice quantity minus applicable credit quantity. Quantity delta compares net billed with received. Price delta compares net billed amount with the order unit price at net billed quantity. Missing receipt or invoice quantities and conflicting invoice totals appear as `null` in JSON. The engine reports a price variance if any eligible invoice line differs, even when their amounts offset.
 - **Generate the view.** The lookup, source links, exact arithmetic, and statuses are deterministic. The selected intent changes which verified facts the answer emphasizes. The UI still exposes all cited order lines.

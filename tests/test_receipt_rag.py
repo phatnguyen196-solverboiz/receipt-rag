@@ -67,6 +67,23 @@ class LedgerTest(unittest.TestCase):
             with self.subTest(question=question):
                 self.assertEqual(ask(self.ledger, question)["status"], "abstained")
 
+    def test_line_citation_limits_totals_and_evidence_to_the_linked_order_line(self):
+        full = self.ledger.audit("PO-101")
+        focus = ask(self.ledger, "Check inv-101#2 and GR-101A#2.")
+        self.assertEqual(focus["route"], "Exact document line reference")
+        self.assertEqual(focus["lines"], [full["lines"][1]])
+        self.assertEqual({row["citation"] for row in focus["lines"][0]["evidence"]},
+                         {"PO-101#2", "GR-101A#2", "INV-101#2"})
+        both = ask(self.ledger, "Check INV-101#2 and PO-101#1.")
+        self.assertEqual(both["lines"], full["lines"])
+
+    def test_unknown_line_citation_abstains_without_calling_the_hosted_model(self):
+        with patch("receipt_rag.assistant.classify") as classify:
+            report = ask(self.ledger, "Check INV-101#9 and PO-101#1.", model="mock-model")
+        self.assertEqual(report["status"], "abstained")
+        self.assertIn("INV-101#9", report["route"])
+        classify.assert_not_called()
+
     def test_decimal_literals_reject_ambiguous_or_nonfinite_values(self):
         for value in (None, 1.2, "NaN", "1e4", "-1.5"):
             with self.subTest(value=value), self.assertRaises(ValueError):
